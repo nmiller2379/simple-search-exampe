@@ -1,6 +1,11 @@
 import { Router } from "express";
 import Movie from "../models/Movies.js";
 import { asyncHandler } from "../middleware.js";
+import {
+  normalizeText,
+  createSearchTokens,
+  escapeRegex,
+} from "../utils/normalization.js";
 
 const router = Router();
 
@@ -27,12 +32,20 @@ router.get(
 
 // GET - Search movies by title
 router.get(
-  "/movies/:search",
+  "/movies/search",
   asyncHandler(async (req, res) => {
-    const { title } = req.query;
-    const searchableTitle = title.toLowerCase();
+    const { title = "" } = req.query;
+    const normalizedTitle = normalizeText(title);
+    const safeTitle = escapeRegex(normalizedTitle);
+    const searchTokens = createSearchTokens(title);
+    if (!normalizedTitle) {
+      return res.json([]);
+    }
     const movies = await Movie.find({
-      searchableTitle: { $regex: searchableTitle, $options: "i" },
+      $or: [
+        { searchableTitle: { $regex: safeTitle, $options: "i" } },
+        { searchableTitleTokens: { $all: searchTokens } },
+      ],
     });
     res.json(movies);
   }),

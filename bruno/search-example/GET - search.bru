@@ -1,0 +1,20 @@
+meta {
+  name: GET - search
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:5000/api/movies/search?title=good
+  body: none
+  auth: inherit
+}
+
+params:query {
+  title: good
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

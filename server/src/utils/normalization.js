@@ -10,3 +10,7 @@ export function normalizeText(text) {
 export function createSearchTokens(text) {
   return [...new Set(normalizeText(text).split(" ").filter(Boolean))];
 }
+
+export function escapeRegex(text) {
+  return text.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+}
