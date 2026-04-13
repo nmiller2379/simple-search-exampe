@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "search-example",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
